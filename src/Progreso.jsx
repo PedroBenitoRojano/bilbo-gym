@@ -84,7 +84,7 @@ function Ciclos({ ex }) {
         {ver.map((c, k) => (
           <div key={c.i} className={k === 0 ? "b-ciclo b-actual" : "b-ciclo"}>
             <span className="b-num">{c.i}</span>
-            <span className="b-crece"><span className="b-t">{fmt(c.desde) || "Corporal"} → {fmt(c.ultima.peso) || "corporal"}{c.ultima.peso != null && " kg"}</span><span className="b-sub">{k === 0 ? "Ahora" : fDate(c.ini, true)} · {c.n} {c.n === 1 ? "entreno" : "entrenos"}</span></span>
+            <span className="b-crece"><span className="b-t">{fmt(c.desde) || "Corporal"}{c.ultima.peso !== c.desde && <> → {fmt(c.ultima.peso) || "corporal"}</>}{c.ultima.peso != null && " kg"}</span><span className="b-sub">{k === 0 ? "Ahora" : fDate(c.ini, true)} · {c.n} {c.n === 1 ? "entreno" : "entrenos"}</span></span>
             {c.best > 0 && <span className="b-der"><span className="b-sub">1RM</span><span className={c.best === max ? "b-ac-tx" : ""}>{fmt1(c.best)}</span></span>}
           </div>
         ))}
